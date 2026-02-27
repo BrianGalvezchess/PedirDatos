@@ -1,0 +1,127 @@
+import java.util.Scanner; //aqui usamos el scanner para leer desde la entrada de teclado para que el usuario ingrese informacion
+public class PedirDatos {//esta es una clase, el archivo me lo llevo para todos los ejercicios
+//crear objeto, pedir cadena, entero o flotante
+    private final Scanner sc;
+    //constante
+
+    //constructor se ejecuta primero, jace referencia a la variable que tengo declarada
+    public PedirDatos(){
+        this.sc = new Scanner(System.in);
+    }
+    
+
+    //metodo para textos o cadenas
+    public String pedirCadena(String mensaje){
+
+        //metodo publico y string que me regresara cadena
+        while(true){ //entramos al ciclo y mostrara primero al mensaje
+            //se almacena en cadenaTemporal lo que escriba el usuario, trim elimina los espacios
+
+            System.out.println(mensaje+":");
+            String cadenaTemporal = sc.nextLine().trim();
+            if(!cadenaTemporal.isEmpty()){//no es vacio peor vamos a devolver cadena
+                return cadenaTemporal; //vamos a devolver cadena, rompe el while, en caso de que la cadena no este vacia, y regresa la informacion a dondde fue llamado    
+            //el signo haacia abajo es negacion, no esta vacio, isEmpty, si la cadena no estA vacia regresa lo que tenga
+
+            }
+            System.out.println("Error el campo no puede estar vacio y no puede seguir");
+        }
+    }
+
+    //metodo para numeros enteros
+    //devuelve entero peor recibe mensaje
+    //sobrecarga de ,metodos
+    public int pedirEntero(String mensaje){
+        return pedirEntero(mensaje,1,Integer.MAX_VALUE);
+        //va a llamar a otro pero le regresa mensaje y le asignara el valor1
+        //me duelve el numero maximo y se lo pasa a esta funcion
+        //cuando le ingrese edad en este metodo estara llamando
+    }
+    public int pedirEntero(String mensaje, int min, int max){
+        //si le ingreso un minimo o maximo al tipo de dato int se cumplira esta funcion
+
+        while(true){//con un true para que se este repitiendo
+            System.out.println(mensaje+ ":"); //edad,cuantos hijos,dia de la semana, meses, etc todo lo que sea entero
+            try { //hace la magia; evita que se rompa mi programa, manejo de errores
+                //se declara la variavble temproal
+                int numeroTemporal = Integer.parseInt(sc.nextLine().trim());
+                //lo que yo escriba, primero lo toma como texto, lo toma como cadena pero parseint si tiene espacios lo va a eliminar 
+                //al momento que yo escriba edad lo toma como una cadena y lo que hace es eliminar espacios, si no tiene al principio, busca el enter, lo identifca string lo convierte con parseInt a entero
+                if (numeroTemporal >= min && numeroTemporal <= max) {
+                    //validamos que se cumpla el minimo y el maximo
+                    //si se ciumple
+                    return numeroTemporal;
+                }
+                System.out.println("Error el numero debe estar entre "+min+" y "+max);
+            } catch (NumberFormatException e) {
+                //si no se cumple sacara el mensaje entrada invalida
+                System.out.println("Entrada invalida, por favor ingresa un numero entero"); 
+            }
+        }
+    }
+
+    //metodo para numeros decimales
+    public double pedirDecimal(String mensaje) {
+        return pedirDecimal(mensaje,0.01,Double.MAX_VALUE);
+    }
+
+    public double pedirDecimal(String mensaje, double min, double max){
+        while (true) { //se ejecutara este dependiendo, manejamos el punto decimal
+            System.out.println(mensaje+ ": ");
+            try {
+                double numeroTemporal = Double.parseDouble(sc.nextLine().trim().replace(",", ":"));
+                //reemplazo la coma, busca que no tenga comas, quita los espacios y lo pasa(convierte) a flotante, primero busca eneter, eliminar espacios, busca que no tenga comas
+                if (numeroTemporal >= min && numeroTemporal <= max) {
+                    //validamos con el if
+                    return numeroTemporal;
+                }
+                System.out.println("Error: el numero debe estar entre " + min + " y " + max);
+            } catch(NumberFormatException e) {//en caso de que no se cumpla entra al try catch
+                System.out.println("Entrada invalida. por favor ingresa un numero entero");
+            }
+        }
+    }
+
+    public char pedirChar(String mensaje) {
+        while(true) {
+            System.out.println(mensaje+ ":");
+            try {
+                String entrada = sc.nextLine().trim();
+                if(entrada.length() == 1){
+                    return entrada.charAt(0);
+                }
+                //si no tiene longitud 1, se lanza manualmente una excepsion o se muestra error
+                System.out.println("Error: debes ingresar exactamente un caracter.");
+            } catch (Exception e) {
+                System.out.println("Ocurrio un error, intentarlo de nuevo.");
+            }
+        }
+    }
+
+        public boolean pedirBoolean(String mensaje) {
+            while (true) {
+             System.out.println(mensaje + " (S/N):");
+             try {
+            String entrada = sc.nextLine().trim().toLowerCase();
+            
+            // Si es afirmativo, regresamos true y rompemos el ciclo
+            if (entrada.equals("s") || entrada.equals("si")) {
+                return true;
+            } 
+            
+            // Si es negativo, regresamos false y rompemos el ciclo
+            if (entrada.equals("n") || entrada.equals("no")) {
+                return false;
+            }
+
+            // Si llegó aquí es porque no escribió nada de lo anterior
+            System.out.println("Error: Por favor responde con S o N.");
+            
+        } catch (Exception e) {
+            System.out.println("Error en la entrada.");
+        }
+    }
+    }
+}
+
+
