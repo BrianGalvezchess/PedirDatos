@@ -3,8 +3,8 @@ public class Main {
         // Creamos el objeto de la clase PedirDatos
         PedirDatos pd = new PedirDatos();
         //Datos que ya tenías
-        String nombre = pd.pedirCadena("Escribe tu nombre");
-        int edad = pd.pedirEntero("Escribe tu edad", 1, 100);
+        String nombre = pd.pedirCadena("Escribe tu nombre:");
+        int edad = pd.pedirEntero("Escribe tu edad:", 1, 100);
 
         // Guardamos el genero (char)
         char genero = pd.pedirChar("Ingresa tu genero (M/F)");
