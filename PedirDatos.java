@@ -82,13 +82,17 @@ public class PedirDatos {//esta es una clase, el archivo me lo llevo para todos 
         }
     }
 
+    //para capturar un solo caracter
     public char pedirChar(String mensaje) {
+        //crea un ciclo finito, el programa no saldra hasta que el usuario escriba algo correcto y se ejecute el return.
         while(true) {
             System.out.println(mensaje+ ":");
-            try {
-                String entrada = sc.nextLine().trim();
+            try { //si algo falla al leer en la consola, el catch evita que el programa se cierre y muestra un mensaje de error
+                String entrada = sc.nextLine().trim(); 
+                //leemos lo que el usuario escribio como si fuera un texto normal y le quita espacios vacios a los lados con trim
                 if(entrada.length() == 1){
-                    return entrada.charAt(0);
+                    //empezamos validacion , un char es un solo caracter, si escribe hola (largo 4) esta condicion es falsa y le pid eque repita
+                    return entrada.charAt(0); //si el largo es 1, tomamos esa unica letra(la posicion 0) y la devuelve.
                 }
                 //si no tiene longitud 1, se lanza manualmente una excepsion o se muestra error
                 System.out.println("Error: debes ingresar exactamente un caracter.");
