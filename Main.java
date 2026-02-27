@@ -13,7 +13,7 @@ public class Main {
         boolean esSocio = pd.pedirBoolean("¿eres socio del club?");
 
         // 3. Impresión de resultados
-        System.out.println("\n--- DATOS CAPTURADOS ---");
+        System.out.println("\n------DATOS CAPTURADOS---------");
         System.out.println("Nombre: " + nombre);
         System.out.println("Edad: " + edad);
         System.out.println("Genero: " + genero);
